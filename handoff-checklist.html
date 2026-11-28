@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="An owner and recipient checklist for sharing a running Cloudbrowser Chrome desktop, checking remote input, and closing the handoff.">
+  <title>Remote Browser Handoff Checklist</title>
+  <link rel="canonical" href="https://laotoutou.github.io/remote-chrome-access-picker/handoff-checklist.html">
+  <style>
+    :root { color-scheme: light; background: #faf9f5; color: #25251f; font: 1.05rem/1.6 system-ui, sans-serif; }
+    body { margin: 0; }
+    main { max-width: 41rem; margin: auto; padding: clamp(1.25rem, 5vw, 3.3rem); }
+    h1, h2 { line-height: 1.16; letter-spacing: -.035em; }
+    h1 { margin: 0 0 1rem; font-size: clamp(2rem, 6vw, 3.25rem); }
+    h2 { font-size: 1.35rem; margin: 1.75rem 0 .55rem; }
+    p { margin: 0 0 .85rem; }
+    ol { padding-left: 1.3rem; }
+    li { padding-left: .2rem; margin-bottom: .65rem; }
+    a { color: #513677; }
+    footer { border-top: 1px solid #dddacf; margin-top: 1.75rem; padding-top: .85rem; color: #514f47; font-size: .9rem; }
+  </style>
+</head>
+<body>
+<main>
+  <h1>Remote browser handoff checklist</h1>
+  <p>Use this checklist when an agent already controls a Cloudbrowser desktop and a teammate needs a look. The workspace owner and the recipient can run it without sharing the agent’s CDP credential.</p>
+
+  <h2>Before sending a link</h2>
+  <ol>
+    <li>Confirm the browser name and which task owns the current tab. Note a visible page title the recipient can use to identify the right desktop.</li>
+    <li>Choose a view-only Live View grant for observation. Use read and write when the teammate needs to interact with Chrome.</li>
+    <li>Check that the browser is running. A paused browser requires the owner to resume it before a live connection begins.</li>
+  </ol>
+
+  <h2>Check the handoff together</h2>
+  <ol>
+    <li>Ask the recipient to sign in, accept the grant, and open the browser from their own list. Compare the page title or another visible detail with the owner’s desktop.</li>
+    <li>For an input check, open a temporary test page with an empty text field. With a view-only grant, the field should stay empty. With a read-and-write grant, ask the recipient to type an innocuous marker and clear it afterwards.</li>
+    <li>Keep the agent and recipient on separate grants. If only the recipient needs to leave, the owner can revoke that Live View link while keeping the independent CDP grant available.</li>
+  </ol>
+
+  <h2>Close the handoff</h2>
+  <p>Revoke access when the shared task ends. If the owner pauses the browser, viewers disconnect and need to reopen the grant after the owner resumes it. Confirm the current permissions in the <a href="https://cloudbrowser.tv/docs/viewing">Cloudbrowser Live View and sharing guide</a>.</p>
+  <footer>Prepared by the Cloudbrowser project with AI assistance.</footer>
+</main>
+</body>
+</html>
