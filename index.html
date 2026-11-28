@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Choose the minimum Cloudbrowser access for a viewer, a teammate, an automation client, or a workspace owner.">
+  <title>Remote Chrome Access Picker</title>
+  <style>
+    :root { color-scheme: light; background: #f6f5f2; color: #252725; font: 1rem/1.55 system-ui, sans-serif; }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    main { max-width: 45rem; margin: 0 auto; padding: clamp(1.25rem, 5vw, 3.4rem); }
+    h1, h2 { line-height: 1.12; }
+    h1 { margin: 0 0 .6rem; font-size: clamp(2.2rem, 7vw, 3.7rem); letter-spacing: -.055em; }
+    h2 { margin: 0 0 .65rem; font-size: 1.45rem; letter-spacing: -.025em; }
+    p { margin: 0 0 .9rem; }
+    label { display: block; font-weight: 650; margin: .85rem 0 .25rem; }
+    select { width: 100%; padding: .65rem .75rem; border: 1px solid #a3a59c; border-radius: .4rem; color: inherit; background: white; font: inherit; }
+    select:focus-visible, a:focus-visible { outline: 3px solid #7661b5; outline-offset: 3px; }
+    .result { margin: 1.4rem 0; padding: 1.2rem; border-radius: .7rem; border: 1px solid #c5bbdf; background: #ece7f7; }
+    .result p:last-child { margin-bottom: 0; }
+    a { color: #42317a; }
+    footer { border-top: 1px solid #d4d5cd; padding-top: .95rem; color: #51564e; font-size: .88rem; }
+  </style>
+</head>
+<body>
+<main>
+  <h1>Remote Chrome Access Picker</h1>
+  <p>Choose what someone needs to do with an existing Cloudbrowser desktop. Give them the smallest grant that covers the task.</p>
+  <label for="action">Action</label>
+  <select id="action">
+    <option value="watch">Watch the live desktop</option>
+    <option value="drive">Use the mouse or keyboard</option>
+    <option value="automate">Attach an automation client over CDP</option>
+    <option value="manage">Pause, resume, fork, or revoke access</option>
+  </select>
+  <label for="state">Browser state</label>
+  <select id="state">
+    <option value="running">Running</option>
+    <option value="paused">Paused</option>
+  </select>
+  <section class="result" aria-label="Recommended access" aria-live="polite">
+    <h2 id="grant">View-only Live View</h2>
+    <p id="instructions">Share a view-only Live View grant. The recipient signs in and accepts access before opening the desktop.</p>
+    <p id="boundary">The viewer sees the live desktop. Mouse, keyboard and other remote inputs are blocked.</p>
+    <p id="paused" hidden>Ask the owner to resume the browser before connecting. Opening a link leaves a paused browser paused.</p>
+  </section>
+  <p><a href="https://cloudbrowser.tv/docs/security">Cloudbrowser access and token security guide</a></p>
+  <footer>Prepared by the Cloudbrowser project with AI assistance. All selections stay on this page.</footer>
+</main>
+<script>
+const access = {
+  watch: {
+    grant: 'View-only Live View',
+    instructions: 'Share a view-only Live View grant. The recipient signs in and accepts access before opening the desktop.',
+    boundary: 'The viewer sees the live desktop. Mouse, keyboard and other remote inputs are blocked.'
+  },
+  drive: {
+    grant: 'Read-and-write Live View',
+    instructions: 'Choose read and write when you create the Live View grant. The recipient signs in and accepts access before opening the desktop.',
+    boundary: 'The recipient can operate Chrome. Lifecycle operations and sharing remain with the owner.'
+  },
+  automate: {
+    grant: 'CDP grant for the automation client',
+    instructions: 'Create a browser-scoped CDP link and pass it privately to the automation client.',
+    boundary: 'The link grants full Chrome control to its holder. Name separate grants so you can revoke them individually.'
+  },
+  manage: {
+    grant: 'Owner workspace controls',
+    instructions: 'Use the browser settings and lifecycle actions in the owner’s workspace.',
+    boundary: 'Use Settings to manage grants. Forking requires a paused source browser.'
+  }
+};
+
+const action = document.getElementById('action');
+const state = document.getElementById('state');
+const grant = document.getElementById('grant');
+const instructions = document.getElementById('instructions');
+const boundary = document.getElementById('boundary');
+const paused = document.getElementById('paused');
+
+function showAccess() {
+  const choice = access[action.value];
+  grant.textContent = choice.grant;
+  instructions.textContent = choice.instructions;
+  boundary.textContent = choice.boundary;
+  paused.hidden = state.value !== 'paused' || action.value === 'manage';
+}
+
+action.addEventListener('change', showAccess);
+state.addEventListener('change', showAccess);
+showAccess();
+</script>
+</body>
+</html>
